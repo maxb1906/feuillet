@@ -114,7 +114,7 @@ def mk(subject, issuer_name, issuer_key, key, ca, days=3650, eku=None, qc=False)
         b = b.add_extension(x509.ExtendedKeyUsage(eku), critical=True)
     if qc:
         # qcStatements : QcCompliance + QcSSCD (ETSI EN 319 412-5)
-        der = bytes.fromhex("3014" "3008" "0606040081975e0101" "3008" "0606040081975e0104")
+        der = bytes.fromhex("3014" "3008" "060604008e460101" "3008" "060604008e460104")
         b = b.add_extension(x509.UnrecognizedExtension(x509.ObjectIdentifier("1.3.6.1.5.5.7.1.3"), der), critical=False)
     return b.sign(issuer_key, hashes.SHA256())
 
