@@ -3,7 +3,7 @@
 (reportlab, pikepdf/qpdf, pypdf, pyHanko, Pillow). Ces outils ne servent
 qu'aux tests ; aucun n'est embarqué dans Feuillet.
 
-Usage : <venv>/bin/python tools/genpdfcorpus/gen.py casse/feuillet/internal/testdata
+Usage : <venv>/bin/python tools/genpdfcorpus/gen.py feuillet/internal/testdata
 """
 import datetime, io, os, sys, zipfile
 from reportlab.pdfgen import canvas

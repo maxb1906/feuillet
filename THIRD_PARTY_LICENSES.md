@@ -2,7 +2,7 @@
 
 Fichier généré par `go run ./tools/licensecheck -write` — ne pas éditer à la main (éditer `tools/licensecheck/extra.md`).
 
-Licences autorisées : MIT, BSD, Apache-2.0, ISC, MPL-2.0. Interdites : AGPL (MuPDF, Ghostscript), GPL dans le binaire.
+La suite Casse elle-même est sous licence GPL-3.0 (`LICENSE`). Licences autorisées pour les composants tiers : MIT, BSD, Apache-2.0, ISC, MPL-2.0 (toutes compatibles avec la GPL-3.0). Interdites pour les composants tiers : AGPL (MuPDF, Ghostscript), GPL.
 
 ## Composants hors modules Go
 
@@ -13,7 +13,7 @@ Licences autorisées : MIT, BSD, Apache-2.0, ISC, MPL-2.0. Interdites : AGPL (Mu
 | usb.ids (linux-usb.org) | Trame | BSD-3-Clause (double licence GPL-2.0+/BSD-3, branche BSD retenue, vérifiée sur linux-usb.org/usb-ids.html) | base embarquée, date affichée au rapport |
 | Base OUI IEEE (MA-L) | Presse | données publiques du registre IEEE | constructeur des adresses MAC |
 | Corpus EDID de test (linuxhw/EDID) | tests de Mire uniquement (non embarqué) | CC-BY-4.0 | attribution dans `casse/mire/internal/edid/testdata/corpus/README.md` |
-| `third_party/webview2` (fork allégé de github.com/wailsapp/go-webview2 v1.0.22 : `pkg/edge`, `pkg/combridge`, `webviewloader`, `internal/w32`) | Feuillet | MIT (`third_party/webview2/LICENSE`) | `net/http.StatusText` remplacé, `x/sys/windows` remplacé par `shared/winlite` (voir `third_party/webview2/README.md`) |
+| `third_party/webview2` (fork allégé de github.com/wailsapp/go-webview2 v1.0.22 : `pkg/edge`, `pkg/combridge`, `webviewloader`, `internal/w32`) | Feuillet | MIT (`third_party/webview2/LICENSE`) | `net/http.StatusText` remplacé, `x/sys/windows` remplacé par `pkg/winlite` (voir `third_party/webview2/README.md`) |
 | Profil ICC sRGB de Feuillet | Feuillet (PDF/A) | code maison | généré à partir des primaires IEC 61966-2.1, aucun profil tiers copié |
 | Liste de confiance de l'UE (LOTL + listes nationales) | Feuillet (signatures) | données publiques de la Commission européenne et des États membres | base embarquée, date de génération affichée au rapport |
 | Tesseract OCR | Feuillet (module facultatif, **non livré**) | Apache-2.0 | exe externe que l'utilisateur place à côté de Feuillet ; jamais téléchargé ni embarqué |

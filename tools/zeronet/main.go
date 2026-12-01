@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-var targets = []string{"./casse/feuillet/...", "./shared/report", "./shared/safety", "./shared/i18n", "./shared/app", "./shared/uikit", "./shared/app/edgegui", "./shared/winapi", "./shared/winlite/...", "./third_party/webview2/..."}
+var targets = []string{"./feuillet/...", "./pkg/report", "./pkg/safety", "./pkg/i18n", "./pkg/app", "./pkg/uikit", "./pkg/app/edgegui", "./pkg/winapi", "./pkg/winlite/...", "./third_party/webview2/..."}
 
 func forbidden(p string) bool {
 	return p == "net" || strings.HasPrefix(p, "net/") || strings.HasPrefix(p, "golang.org/x/net") ||

@@ -26,11 +26,11 @@ type tool struct {
 }
 
 var tools = []tool{
-	{"console", "Casse", "Casse — console de la suite", color.NRGBA{44, 93, 143, 255}, drawCase},
-	{"presse", "Presse", "Presse — diagnostic d'impression", color.NRGBA{176, 58, 46, 255}, drawPrinter},
-	{"trame", "Trame", "Trame — inspecteur USB et série", color.NRGBA{30, 125, 50, 255}, drawUSB},
-	{"mire", "Mire", "Mire — audit d'écrans", color.NRGBA{88, 50, 140, 255}, drawMonitor},
-	{"feuillet", "Feuillet", "Feuillet — boîte à outils PDF hors ligne", color.NRGBA{0, 121, 128, 255}, drawPage},
+	{"console", "casse", "Casse — console de la suite", color.NRGBA{44, 93, 143, 255}, drawCase},
+	{"presse", "presse", "Presse — diagnostic d'impression", color.NRGBA{176, 58, 46, 255}, drawPrinter},
+	{"trame", "trame", "Trame — inspecteur USB et série", color.NRGBA{30, 125, 50, 255}, drawUSB},
+	{"mire", "mire", "Mire — audit d'écrans", color.NRGBA{88, 50, 140, 255}, drawMonitor},
+	{"feuillet", "feuillet", "Feuillet — boîte à outils PDF hors ligne", color.NRGBA{0, 121, 128, 255}, drawPage},
 }
 
 func main() {
@@ -39,13 +39,13 @@ func main() {
 	flag.Parse()
 	fv := fileVersion(*ver)
 	for _, t := range tools {
-		dirs, _ := filepath.Glob(filepath.Join("casse", t.pkg, "cmd", "*"))
+		dirs, _ := filepath.Glob(filepath.Join(t.pkg, "cmd", "*"))
 		if len(dirs) == 0 {
 			continue
 		}
 		rs := &winres.ResourceSet{}
 		rs.SetManifest(winres.AppManifest{
-			Identity:       winres.AssemblyIdentity{Name: "suites.casse." + t.pkg},
+			Identity:       winres.AssemblyIdentity{Name: "casse." + t.pkg},
 			Description:    t.desc,
 			Compatibility:  winres.Win10AndAbove,
 			ExecutionLevel: winres.AsInvoker,
@@ -71,7 +71,7 @@ func main() {
 		vi.SetProductVersion(fv)
 		for k, v := range map[string]string{
 			version.ProductName: "Casse", version.FileDescription: t.desc, version.OriginalFilename: t.exe + ".exe",
-			version.InternalName: t.exe, version.LegalCopyright: "Suite Casse", version.ProductVersion: *ver,
+			version.InternalName: t.exe, version.LegalCopyright: "Suite Casse — GPL-3.0", version.ProductVersion: *ver,
 			version.FileVersion: *ver, version.CompanyName: "Suite Casse",
 		} {
 			_ = vi.Set(0x040C, k, v) // fr-FR
