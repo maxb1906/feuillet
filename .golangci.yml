@@ -36,6 +36,8 @@ linters:
         - (*golang.org/x/sys/windows/svc/mgr.Service).Close
         - (golang.org/x/sys/windows/registry.Key).Close
         - (*golang.org/x/sys/windows.LazyProc).Call
+        - (golang.org/x/sys/windows.DevInfo).Close
+        - (golang.org/x/sys/windows.Token).Close
   exclusions:
     generated: lax
     rules:
