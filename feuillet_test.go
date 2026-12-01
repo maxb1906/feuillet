@@ -234,6 +234,7 @@ func TestGUIMethods(t *testing.T) {
 	dir := env(t)
 	tool := Tool()
 	b := app.NewBridge(tool, nil, func(string, any) {})
+	t.Cleanup(func() { _ = b.Close() })
 	res, err := b.CallJSON(t.Context(), "files.inspect", `{"paths":["`+filepath.ToSlash(filepath.Join(dir, "aes256.pdf"))+`","`+filepath.ToSlash(filepath.Join(dir, "type0.pdf"))+`"]}`)
 	if err != nil || !strings.Contains(res, `"locked":true`) || !strings.Contains(res, `"pages":1`) {
 		t.Fatal(res, err)

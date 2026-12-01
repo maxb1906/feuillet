@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/xml"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -107,7 +108,7 @@ func TestFolder(t *testing.T) {
 	codes := map[string][]string{}
 	for _, r := range rs {
 		for _, i := range r.Issues {
-			codes[r.Path[strings.LastIndex(r.Path, "/")+1:]] = append(codes[r.Path[strings.LastIndex(r.Path, "/")+1:]], i.Code)
+			codes[filepath.Base(r.Path)] = append(codes[filepath.Base(r.Path)], i.Code)
 		}
 	}
 	has := func(f, c string) bool {
