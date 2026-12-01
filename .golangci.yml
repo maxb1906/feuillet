@@ -31,6 +31,11 @@ linters:
         - fmt.Fprint
         - fmt.Fprintf
         - fmt.Fprintln
+        - golang.org/x/sys/windows.CloseHandle
+        - golang.org/x/sys/windows.CloseServiceHandle
+        - (*golang.org/x/sys/windows/svc/mgr.Service).Close
+        - (golang.org/x/sys/windows/registry.Key).Close
+        - (*golang.org/x/sys/windows.LazyProc).Call
   exclusions:
     generated: lax
     rules:
