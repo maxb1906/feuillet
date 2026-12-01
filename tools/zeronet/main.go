@@ -10,7 +10,10 @@ import (
 	"strings"
 )
 
-var targets = []string{"./feuillet/...", "./pkg/report", "./pkg/safety", "./pkg/i18n", "./pkg/app", "./pkg/uikit", "./pkg/app/edgegui", "./pkg/winapi", "./pkg/winlite/...", "./third_party/webview2/..."}
+// L'arbre de Feuillet comprend les paquets du socle qu'il importe (report,
+// safety, i18n, app, app/edgegui, uikit, winapi, winlite, fork WebView2…) :
+// go list -deps les contrôle avec lui.
+var targets = []string{"./feuillet/..."}
 
 func forbidden(p string) bool {
 	return p == "net" || strings.HasPrefix(p, "net/") || strings.HasPrefix(p, "golang.org/x/net") ||

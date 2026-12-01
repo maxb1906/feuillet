@@ -13,9 +13,9 @@ import (
 	"github.com/maxb1906/casse/feuillet/internal/ops"
 	"github.com/maxb1906/casse/feuillet/internal/pdf"
 	"github.com/maxb1906/casse/feuillet/internal/redact"
-	"github.com/maxb1906/casse/pkg/app"
-	"github.com/maxb1906/casse/pkg/report"
-	"github.com/maxb1906/casse/pkg/safety"
+	"github.com/maxb1906/socle/v2/app"
+	"github.com/maxb1906/socle/v2/report"
+	"github.com/maxb1906/socle/v2/safety"
 )
 
 // Job décrit une transformation : mêmes paramètres en CLI et en GUI.

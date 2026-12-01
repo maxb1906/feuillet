@@ -3,8 +3,8 @@ package main
 
 import (
 	"github.com/maxb1906/casse/feuillet"
-	"github.com/maxb1906/casse/pkg/app"
-	_ "github.com/maxb1906/casse/pkg/app/edgegui"
+	"github.com/maxb1906/socle/v2/app"
+	_ "github.com/maxb1906/socle/v2/app/edgegui"
 )
 
 func main() { app.Main(feuillet.Tool()) }

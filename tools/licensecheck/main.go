@@ -61,7 +61,9 @@ func main() {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(2)
 		}
-		if p.Standard || p.Module == nil || p.Module.Path == "github.com/maxb1906/casse" {
+		// Modules du projet (casse, socle et outils des suites, GPL-3.0) : code
+		// propre, pas une dépendance tierce.
+		if p.Standard || p.Module == nil || strings.HasPrefix(p.Module.Path, "github.com/maxb1906/") {
 			continue
 		}
 		mods[p.Module.Path] = *p.Module

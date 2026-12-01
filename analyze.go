@@ -14,8 +14,8 @@ import (
 	"github.com/maxb1906/casse/feuillet/internal/pdf"
 	"github.com/maxb1906/casse/feuillet/internal/sigcheck"
 	"github.com/maxb1906/casse/feuillet/internal/trust"
-	"github.com/maxb1906/casse/pkg/app"
-	"github.com/maxb1906/casse/pkg/report"
+	"github.com/maxb1906/socle/v2/app"
+	"github.com/maxb1906/socle/v2/report"
 )
 
 // tr traduit une clé, avec repli si elle n'existe pas.

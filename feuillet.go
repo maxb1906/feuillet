@@ -17,8 +17,8 @@ import (
 	"github.com/maxb1906/casse/feuillet/internal/meta"
 	"github.com/maxb1906/casse/feuillet/internal/ops"
 	"github.com/maxb1906/casse/feuillet/internal/pdf"
-	"github.com/maxb1906/casse/pkg/app"
-	"github.com/maxb1906/casse/pkg/report"
+	"github.com/maxb1906/socle/v2/app"
+	"github.com/maxb1906/socle/v2/report"
 )
 
 //go:embed frontend
