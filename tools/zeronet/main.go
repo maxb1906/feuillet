@@ -10,11 +10,11 @@ import (
 	"strings"
 )
 
-var targets = []string{"./casse/feuillet/...", "./shared/report", "./shared/safety", "./shared/i18n", "./shared/app", "./shared/uikit"}
+var targets = []string{"./casse/feuillet/...", "./shared/report", "./shared/safety", "./shared/i18n", "./shared/app", "./shared/uikit", "./shared/app/edgegui", "./shared/winapi", "./shared/winlite/...", "./third_party/webview2/..."}
 
 func forbidden(p string) bool {
 	return p == "net" || strings.HasPrefix(p, "net/") || strings.HasPrefix(p, "golang.org/x/net") ||
-		p == "crypto/tls" || p == "crypto/x509" || strings.HasPrefix(p, "github.com/wailsapp/wails")
+		p == "crypto/tls" || p == "crypto/x509" || strings.HasPrefix(p, "golang.org/x/sys/windows") || strings.HasPrefix(p, "github.com/wailsapp/wails")
 }
 
 func main() {

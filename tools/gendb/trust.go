@@ -43,14 +43,14 @@ type svcInfo struct {
 
 // TrustService est l'entrée compacte embarquée dans Feuillet.
 type TrustService struct {
-	Country string     `json:"c"`
-	TSP     string     `json:"tsp"`
-	Name    string     `json:"n"`
-	Type    string     `json:"t"` // CA/QC, TSA/QTST…
-	Status  string     `json:"s"` // granted, withdrawn…
-	Since   string     `json:"since"`
+	Country string      `json:"c"`
+	TSP     string      `json:"tsp"`
+	Name    string      `json:"n"`
+	Type    string      `json:"t"` // CA/QC, TSA/QTST…
+	Status  string      `json:"s"` // granted, withdrawn…
+	Since   string      `json:"since"`
 	History [][2]string `json:"h,omitempty"` // [statut, depuis]
-	Certs   []string   `json:"x"`
+	Certs   []string    `json:"x"`
 }
 
 func last(s string) string {
