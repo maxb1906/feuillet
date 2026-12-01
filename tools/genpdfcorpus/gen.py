@@ -155,10 +155,11 @@ sign(P("simple.pdf"), P("signed-ts.pdf"), signer, sk, ts=True)
 sign(P("simple.pdf"), P("signed-ecdsa.pdf"), signer_ec, ek)
 # Altération dans la plage signée.
 d = bytearray(open(P("signed.pdf"), "rb").read())
-i = d.find(b"Page 1 de 3")
-if i < 0:
-    i = 400
-d[i + 5] ^= 0x01
+# Altère un octet au milieu du premier flux (contenu de page), structure intacte.
+s0 = d.find(b"stream", d.find(b"/Length"))
+s0 = d.find(b"\n", s0) + 1
+e0 = d.find(b"endstream", s0)
+d[(s0 + e0) // 2] ^= 0x01
 open(P("signed-tampered.pdf"), "wb").write(bytes(d))
 # Modification incrémentale après signature.
 w = PdfWriter(P("signed.pdf"), incremental=True)
