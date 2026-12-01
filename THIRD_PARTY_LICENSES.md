@@ -10,6 +10,8 @@ Licences autorisées : MIT, BSD, Apache-2.0, ISC, MPL-2.0. Interdites : AGPL (Mu
 |---|---|---|---|
 | Go (bibliothèque standard) | tous | BSD-3-Clause | |
 | Microsoft WebView2Loader.dll (embarqué par go-webview2) | Presse, Trame, Mire, Console, Feuillet | BSD-3-Clause (WebView2 SDK) | chargé en mémoire par le chargeur de go-webview2 |
+| usb.ids (linux-usb.org) | Trame | BSD-3-Clause (double licence GPL-2.0+/BSD-3, branche BSD retenue, vérifiée sur linux-usb.org/usb-ids.html) | base embarquée, date affichée au rapport |
+| Base OUI IEEE (MA-L) | Presse | données publiques du registre IEEE | constructeur des adresses MAC |
 | `third_party/webview2` (fork allégé de github.com/wailsapp/go-webview2 `pkg/edge`) | Feuillet | MIT | fichiers important `net/http` retirés (voir `third_party/webview2/README.md`) |
 
 ## Modules Go liés dans les exécutables
@@ -21,6 +23,7 @@ Licences autorisées : MIT, BSD, Apache-2.0, ISC, MPL-2.0. Interdites : AGPL (Mu
 | github.com/gabriel-vasile/mimetype | v1.4.16 | MIT |
 | github.com/go-ole/go-ole | v1.3.0 | MIT |
 | github.com/google/uuid | v1.6.0 | BSD-3-Clause |
+| github.com/gosnmp/gosnmp | v1.47.0 | BSD-3-Clause |
 | github.com/leaanthony/go-ansi-parser | v1.6.1 | MIT |
 | github.com/leaanthony/slicer | v1.6.0 | MIT |
 | github.com/leaanthony/u | v1.1.1 | MIT |
@@ -185,6 +188,68 @@ SOFTWARE.
 
 ```text
 Copyright (c) 2009,2014 Google Inc. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### github.com/gosnmp/gosnmp (LICENSE)
+
+```text
+Copyright 2012-2020 The GoSNMP Authors. All rights reserved.  Use of this
+rights reserved.  Use of this source code is governed by a BSD-style
+license that can be found in the LICENSE file.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Parts of the gosnmp code are from GoLang ASN.1 Library
+(as marked in the source code).
+For those part of code the following license applies:
+
+Copyright (c) 2009 The Go Authors. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
