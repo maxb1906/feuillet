@@ -3,6 +3,7 @@
 //
 //	go run ./tools/gendb oui     <oui.txt IEEE>
 //	go run ./tools/gendb usbids  <usb.ids>
+//	go run ./tools/gendb trust   casse/feuillet/internal/trust/data/eu-tl.json.gz
 //
 // Les fichiers produits sont versionnés dans le dépôt ; la date de la base
 // est inscrite en première ligne (« # date: AAAA-MM-JJ »).
@@ -30,6 +31,8 @@ func main() {
 		err = genOUI(os.Args[2], "shared/discovery/data/oui.txt.gz")
 	case "usbids":
 		err = genUSBIDs(os.Args[2], "casse/trame/internal/usbids/data/usb.ids.gz")
+	case "trust":
+		err = genTrust(os.Args[2])
 	default:
 		err = fmt.Errorf("base inconnue : %s", os.Args[1])
 	}
