@@ -1,0 +1,33 @@
+version: 2
+project_name: feuillet
+before:
+  hooks:
+    - go run ./tools/zeronet
+    - go run ./tools/licensecheck
+    - go run ./tools/winres -version {{ .Version }}
+builds:
+  - id: feuillet
+    main: ./cmd/feuillet
+    binary: feuillet
+    env: [CGO_ENABLED=0]
+    goos: [windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath, -buildvcs=false]
+    tags: [desktop, production]
+    ldflags:
+      - -s -w -buildid= -H windowsgui
+      - -X github.com/maxb1906/socle/v2/buildinfo.Version={{ .Version }}
+      - -X github.com/maxb1906/socle/v2/buildinfo.Commit={{ .ShortCommit }}
+      - -X github.com/maxb1906/socle/v2/buildinfo.Date={{ .Date }}
+archives:
+  - formats: [zip]
+    name_template: "feuillet_{{ .Version }}_windows_{{ .Arch }}"
+    files: [LICENSE, README.md, README.nl.md, README.en.md, THIRD_PARTY_LICENSES.md]
+checksum:
+  name_template: SHA256SUMS
+release:
+  prerelease: auto
+  name_template: "Feuillet {{ .Version }}"
+  footer: |
+    **Windows** : téléchargez `feuillet_{{ .Version }}_windows_amd64.zip` (ou `arm64` pour les PC ARM), décompressez-le et lancez `feuillet.exe`. Aucune installation, aucun compte, **aucune connexion Internet** : vos documents ne quittent jamais le poste.
+    Vérifiez l'intégrité avec `SHA256SUMS` (`certutil -hashfile feuillet.exe SHA256`).

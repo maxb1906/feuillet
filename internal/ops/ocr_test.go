@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pdf"
 )
 
 // Faux tesseract : répond comme le vrai (version, langues, TSV).

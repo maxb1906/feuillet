@@ -7,7 +7,7 @@ import (
 	"image/jpeg"
 	"testing"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pdf"
 )
 
 func bigJPEG() []byte {

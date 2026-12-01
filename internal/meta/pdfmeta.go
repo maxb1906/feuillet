@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pdf"
 )
 
 // PDFReport résume ce qu'un PDF révèle au-delà de son contenu visible.

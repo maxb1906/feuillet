@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pdf"
 )
 
 // WatermarkOptions règle le filigrane.

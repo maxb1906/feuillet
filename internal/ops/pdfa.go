@@ -7,7 +7,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pdf"
 )
 
 // PDFAReport décrit la conversion PDF/A-2b.

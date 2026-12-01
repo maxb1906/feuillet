@@ -1,0 +1,9 @@
+/dist/
+/build/
+*.exe
+*.test
+*.out
+/coverage*
+node_modules/
+*.syso
+/feuillet

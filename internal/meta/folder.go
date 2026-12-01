@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pdf"
 )
 
 // FileReport est l'analyse « avant envoi » d'un fichier.

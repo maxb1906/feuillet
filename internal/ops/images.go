@@ -15,8 +15,8 @@ import (
 	_ "golang.org/x/image/tiff"
 	_ "golang.org/x/image/webp"
 
-	"github.com/maxb1906/casse/feuillet/internal/meta"
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/meta"
+	"github.com/maxb1906/feuillet/internal/pdf"
 )
 
 // ImageInput est une image à convertir.

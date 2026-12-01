@@ -312,5 +312,6 @@
  "feuillet.weak.sha1": "SHA-1-hash (gebroken)",
  "feuillet.weak.sha1-cert": "certificaat ondertekend met SHA-1",
  "feuillet.write.failed": "Schrijven mislukt",
- "feuillet.write.new": "Een nieuw bestand aanmaken (geen bestaand bestand wordt gewijzigd)"
+ "feuillet.write.new": "Een nieuw bestand aanmaken (geen bestaand bestand wordt gewijzigd)",
+ "feuillet.check.nofolder": "Geen map om te controleren (parameter \"dossier\")"
 }

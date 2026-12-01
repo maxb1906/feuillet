@@ -46,7 +46,7 @@ func main() {
 	write := flag.Bool("write", false, "régénère THIRD_PARTY_LICENSES.md")
 	flag.Parse()
 	tags := "desktop,production"
-	cmd := exec.Command("go", "list", "-deps", "-json", "-tags", tags, "./presse/...", "./trame/...", "./mire/...", "./feuillet/...", "./console/...")
+	cmd := exec.Command("go", "list", "-deps", "-json", "-tags", tags, ".", "./cmd/...", "./internal/...")
 	cmd.Env = append(os.Environ(), "GOOS=windows", "GOARCH=amd64", "CGO_ENABLED=0")
 	out, err := cmd.Output()
 	if err != nil {
@@ -61,7 +61,7 @@ func main() {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(2)
 		}
-		// Modules du projet (casse, socle et outils des suites, GPL-3.0) : code
+		// Modules du projet (feuillet, socle et outils des suites, GPL-3.0) : code
 		// propre, pas une dépendance tierce.
 		if p.Standard || p.Module == nil || strings.HasPrefix(p.Module.Path, "github.com/maxb1906/") {
 			continue
@@ -132,7 +132,7 @@ func writeDoc(names []string, mods map[string]mod) error {
 	var b strings.Builder
 	b.WriteString("# Licences tierces\n\n")
 	b.WriteString("Fichier généré par `go run ./tools/licensecheck -write` — ne pas éditer à la main (éditer `tools/licensecheck/extra.md`).\n\n")
-	b.WriteString("La suite Casse elle-même est sous licence GPL-3.0 (`LICENSE`). Licences autorisées pour les composants tiers : MIT, BSD, Apache-2.0, ISC, MPL-2.0 (toutes compatibles avec la GPL-3.0). Interdites pour les composants tiers : AGPL (MuPDF, Ghostscript), GPL.\n\n")
+	b.WriteString("Feuillet est sous licence GPL-3.0 (`LICENSE`). Licences autorisées pour les composants tiers : MIT, BSD, Apache-2.0, ISC, MPL-2.0 (toutes compatibles avec la GPL-3.0). Interdites pour les composants tiers : AGPL (MuPDF, Ghostscript), GPL.\n\n")
 	b.Write(extra)
 	b.WriteString("\n## Modules Go liés dans les exécutables\n\n| Module | Version | Licence |\n|---|---|---|\n")
 	for _, n := range names {

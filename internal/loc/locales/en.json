@@ -312,5 +312,6 @@
  "feuillet.weak.sha1": "SHA-1 digest (broken)",
  "feuillet.weak.sha1-cert": "certificate signed with SHA-1",
  "feuillet.write.failed": "Write failed",
- "feuillet.write.new": "Create a new file (no existing file is modified)"
+ "feuillet.write.new": "Create a new file (no existing file is modified)",
+ "feuillet.check.nofolder": "No folder to check (\"dossier\" parameter)"
 }

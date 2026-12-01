@@ -13,12 +13,13 @@ import (
 	"os"
 	"strings"
 
-	_ "github.com/maxb1906/casse/feuillet/internal/loc" // catalogues
-	"github.com/maxb1906/casse/feuillet/internal/meta"
-	"github.com/maxb1906/casse/feuillet/internal/ops"
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	_ "github.com/maxb1906/feuillet/internal/loc" // catalogues
+	"github.com/maxb1906/feuillet/internal/meta"
+	"github.com/maxb1906/feuillet/internal/ops"
+	"github.com/maxb1906/feuillet/internal/pdf"
 	"github.com/maxb1906/socle/v2/app"
 	"github.com/maxb1906/socle/v2/report"
+	"github.com/maxb1906/socle/v2/safety"
 )
 
 //go:embed frontend
@@ -45,9 +46,9 @@ func Tool() *app.Tool {
 		{Name: "compress", Summary: "feuillet.cmd.compress", Usage: "<fichiers…> [--dpi 150] [--quality 75] [--max-dim 2000]", Run: jobCmd("compress")},
 		{Name: "redact", Summary: "feuillet.cmd.redact", Usage: "<fichier.pdf> [--term T]… [--regex R]… [--preset rrn,iban,email,phone]", Run: jobCmd("redact")},
 		{Name: "pdfa", Summary: "feuillet.cmd.pdfa", Usage: "<fichier.pdf>", Run: jobCmd("pdfa")},
-		{Name: "ocr", Summary: "feuillet.cmd.ocr", Usage: "<fichier.pdf> [--tesseract chemin] [--lang fra,nld]", Run: jobCmd("ocr")},
+		{Name: "ocr", Summary: "feuillet.cmd.ocr", Usage: "<fichier.pdf> [--tesseract chemin] [--lang-ocr fra,nld]", Run: jobCmd("ocr")},
 	}
-	return &app.Tool{ID: "feuillet", Suite: "casse", TitleKey: "feuillet.title", Assets: fe, Width: 1200, Height: 800, Offline: true,
+	return &app.Tool{ID: "feuillet", Suite: "feuillet", Contract: contract(), TitleKey: "feuillet.title", Assets: fe, Width: 1200, Height: 800, Offline: true,
 		Commands: cmds, Methods: methods(),
 		FileDrop: func(c *app.Context, paths []string) { c.Emit("feuillet:drop", paths) }}
 }
@@ -122,10 +123,27 @@ func jobCmd(op string) func(c *app.Context, args []string) (*report.Report, erro
 		j.Terms, j.Patterns, j.Presets, j.Langs = terms, regex, splitList(presets), splitList(langs)
 		res, err := j.Run(c)
 		if res != nil {
+			if err == nil && refused(res.Report) {
+				// Contrat v2 : confirmation refusée → code 6 (rapport conservé).
+				err = safety.ErrRefused
+			}
 			return res.Report, err
 		}
 		return nil, err
 	}
+}
+
+// refused indique si l'opération a été refusée à la confirmation.
+func refused(r *report.Report) bool {
+	if r == nil {
+		return false
+	}
+	for _, f := range r.Findings {
+		if f.Code == "feuillet.refused" {
+			return true
+		}
+	}
+	return false
 }
 
 func oneFile(c *app.Context, name string, args []string) (string, string, []string, error) {

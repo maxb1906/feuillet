@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
-	"github.com/maxb1906/casse/feuillet/internal/pki"
+	"github.com/maxb1906/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pki"
 )
 
 // CertInfo résume un certificat de la chaîne.

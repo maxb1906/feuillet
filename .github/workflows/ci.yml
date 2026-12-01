@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux — format, vet, tests, zéro réseau, licences, compilation croisée
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: make fmt-check vet
+      - run: go test -race ./...
+      - name: Contrôle zéro réseau (garantie centrale de Feuillet)
+        run: make zeronet
+      - run: make licenses
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          version: latest
+      - run: make windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feuillet-windows
+          path: dist/
+
+  windows:
+    name: Windows — tests, conformité suite v2, fumée CLI
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - name: Fumée CLI
+        shell: bash
+        run: |
+          CGO_ENABLED=0 go build -trimpath -tags desktop,production -o feuillet.exe ./cmd/feuillet
+          ./feuillet.exe info internal/testdata/simple.pdf
+          ./feuillet.exe suite info --json

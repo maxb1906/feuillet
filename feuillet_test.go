@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pdf"
 	"github.com/maxb1906/socle/v2/app"
 	"github.com/maxb1906/socle/v2/i18n"
 	"github.com/maxb1906/socle/v2/report"
@@ -164,11 +164,11 @@ func TestRefusals(t *testing.T) {
 	// Simulation : rien n'est créé.
 	n := len(hashes(t, dir))
 	c, r, _ := cli(t, "watermark", in, "--text", "X", "--dry-run")
-	if c != report.ExitOK || !code(r, "feuillet.refused") || len(hashes(t, dir)) != n {
-		t.Fatalf("dry-run : %d %+v", c, r)
+	if c != report.ExitRefused || !code(r, "feuillet.refused") || len(hashes(t, dir)) != n {
+		t.Fatalf("dry-run : %d %+v", c, r) // contrat v2 : simulation sans exécution = 6, comme le socle
 	}
 	// Sans --yes ni terminal : refus, rien n'est créé.
-	if _, r, _ := cli(t, "watermark", in, "--text", "X"); !code(r, "feuillet.refused") || len(hashes(t, dir)) != n {
+	if c, r, _ := cli(t, "watermark", in, "--text", "X"); c != report.ExitRefused || !code(r, "feuillet.refused") || len(hashes(t, dir)) != n {
 		t.Fatal("écriture sans confirmation")
 	}
 	// Mauvais mot de passe.

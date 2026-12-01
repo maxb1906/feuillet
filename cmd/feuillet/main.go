@@ -2,7 +2,7 @@
 package main
 
 import (
-	"github.com/maxb1906/casse/feuillet"
+	"github.com/maxb1906/feuillet"
 	"github.com/maxb1906/socle/v2/app"
 	_ "github.com/maxb1906/socle/v2/app/edgegui"
 )

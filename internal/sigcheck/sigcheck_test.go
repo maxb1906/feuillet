@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
-	"github.com/maxb1906/casse/feuillet/internal/pki"
+	"github.com/maxb1906/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pki"
 )
 
 func store(t *testing.T) pki.TrustStore {

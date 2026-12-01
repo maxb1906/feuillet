@@ -312,5 +312,6 @@
  "feuillet.weak.sha1": "empreinte SHA-1 (cassée)",
  "feuillet.weak.sha1-cert": "certificat signé en SHA-1",
  "feuillet.write.failed": "Écriture impossible",
- "feuillet.write.new": "Créer un nouveau fichier (aucun fichier existant n'est modifié)"
+ "feuillet.write.new": "Créer un nouveau fichier (aucun fichier existant n'est modifié)",
+ "feuillet.check.nofolder": "Aucun dossier à contrôler (paramètre « dossier »)"
 }

@@ -3,10 +3,7 @@
 | Composant | Utilisé par | Licence | Remarque |
 |---|---|---|---|
 | Go (bibliothèque standard) | tous | BSD-3-Clause | |
-| Microsoft Edge WebView2 Runtime | Presse, Trame, Mire, Console, Feuillet (interface graphique) | composant Windows (Microsoft), non redistribué | utilisé s'il est installé sur le poste ; le chargeur est réimplémenté en Go par go-webview2 (aucune DLL Microsoft embarquée, vérifié dans les exe) |
-| usb.ids (linux-usb.org) | Trame | BSD-3-Clause (double licence GPL-2.0+/BSD-3, branche BSD retenue, vérifiée sur linux-usb.org/usb-ids.html) | base embarquée, date affichée au rapport |
-| Base OUI IEEE (MA-L) | Presse | données publiques du registre IEEE | constructeur des adresses MAC |
-| Corpus EDID de test (linuxhw/EDID) | tests de Mire uniquement (non embarqué) | CC-BY-4.0 | attribution dans `casse/mire/internal/edid/testdata/corpus/README.md` |
+| Microsoft Edge WebView2 Runtime | Feuillet (interface graphique) | composant Windows (Microsoft), non redistribué | utilisé s'il est installé sur le poste ; le chargeur est réimplémenté en Go par go-webview2 (aucune DLL Microsoft embarquée, vérifié dans les exe) |
 | `socle/third_party/webview2` (fork allégé de github.com/wailsapp/go-webview2 v1.0.22 : `pkg/edge`, `pkg/combridge`, `webviewloader`, `internal/w32`, dans le module github.com/maxb1906/socle/v2) | Feuillet | MIT (`third_party/webview2/LICENSE` du socle) | `net/http.StatusText` remplacé, `x/sys/windows` remplacé par `socle/winlite` |
 | Profil ICC sRGB de Feuillet | Feuillet (PDF/A) | code maison | généré à partir des primaires IEC 61966-2.1, aucun profil tiers copié |
 | Liste de confiance de l'UE (LOTL + listes nationales) | Feuillet (signatures) | données publiques de la Commission européenne et des États membres | base embarquée, date de génération affichée au rapport |

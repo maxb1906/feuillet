@@ -16,7 +16,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pdf"
 )
 
 // ErrNoTesseract : le module OCR (Tesseract) n'est pas installé.

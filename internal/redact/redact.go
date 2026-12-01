@@ -15,7 +15,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/pdf"
 )
 
 // Presets : motifs prédéfinis.

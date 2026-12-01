@@ -26,11 +26,7 @@ type tool struct {
 }
 
 var tools = []tool{
-	{"console", "casse", "Casse — console de la suite", color.NRGBA{44, 93, 143, 255}, drawCase},
-	{"presse", "presse", "Presse — diagnostic d'impression", color.NRGBA{176, 58, 46, 255}, drawPrinter},
-	{"trame", "trame", "Trame — inspecteur USB et série", color.NRGBA{30, 125, 50, 255}, drawUSB},
-	{"mire", "mire", "Mire — audit d'écrans", color.NRGBA{88, 50, 140, 255}, drawMonitor},
-	{"feuillet", "feuillet", "Feuillet — boîte à outils PDF hors ligne", color.NRGBA{0, 121, 128, 255}, drawPage},
+	{".", "feuillet", "Feuillet — boîte à outils PDF hors ligne", color.NRGBA{0, 121, 128, 255}, drawPage},
 }
 
 func main() {
@@ -45,7 +41,7 @@ func main() {
 		}
 		rs := &winres.ResourceSet{}
 		rs.SetManifest(winres.AppManifest{
-			Identity:       winres.AssemblyIdentity{Name: "casse." + t.pkg},
+			Identity:       winres.AssemblyIdentity{Name: "feuillet"},
 			Description:    t.desc,
 			Compatibility:  winres.Win10AndAbove,
 			ExecutionLevel: winres.AsInvoker,
@@ -70,9 +66,9 @@ func main() {
 		vi.SetFileVersion(fv)
 		vi.SetProductVersion(fv)
 		for k, v := range map[string]string{
-			version.ProductName: "Casse", version.FileDescription: t.desc, version.OriginalFilename: t.exe + ".exe",
-			version.InternalName: t.exe, version.LegalCopyright: "Suite Casse — GPL-3.0", version.ProductVersion: *ver,
-			version.FileVersion: *ver, version.CompanyName: "Suite Casse",
+			version.ProductName: "Feuillet", version.FileDescription: t.desc, version.OriginalFilename: t.exe + ".exe",
+			version.InternalName: t.exe, version.LegalCopyright: "Feuillet — GPL-3.0", version.ProductVersion: *ver,
+			version.FileVersion: *ver, version.CompanyName: "Feuillet (suites Casse et Établi)",
 		} {
 			_ = vi.Set(0x040C, k, v) // fr-FR
 		}
@@ -158,58 +154,8 @@ func (c *canvas) rect(x0, y0, x1, y1, r float64, col color.NRGBA) {
 	c.fill(func(x, y float64) bool { return inRoundRect(x, y, x0, y0, x1, y1, r) }, col)
 }
 
-func (c *canvas) circle(cx, cy, r float64, col color.NRGBA) {
-	c.fill(func(x, y float64) bool { return (x-cx)*(x-cx)+(y-cy)*(y-cy) <= r*r }, col)
-}
-
 var white = color.NRGBA{255, 255, 255, 255}
 var shade = color.NRGBA{255, 255, 255, 140}
-
-func drawCase(c *canvas) { // casse typographique : casiers
-	for i := 0; i < 3; i++ {
-		for j := 0; j < 3; j++ {
-			w := 52.0
-			if j == 1 && i == 1 {
-				w = 52
-			}
-			c.rect(48+float64(j)*56, 52+float64(i)*52, 48+float64(j)*56+w-8, 52+float64(i)*52+44, 6, map[bool]color.NRGBA{true: white, false: shade}[(i+j)%2 == 0])
-		}
-	}
-	c.rect(40, 208, 216, 216, 3, white)
-}
-
-func drawPrinter(c *canvas) {
-	c.rect(78, 40, 178, 104, 4, white)  // papier entrant
-	c.rect(40, 96, 216, 176, 14, shade) // corps
-	c.rect(40, 96, 216, 176, 14, shade) //
-	c.rect(70, 150, 186, 220, 4, white) // papier sortant
-	c.rect(84, 170, 172, 178, 2, shade) // lignes
-	c.rect(84, 190, 150, 198, 2, shade) //
-	c.circle(190, 120, 8, color.NRGBA{120, 255, 120, 255})
-}
-
-func drawUSB(c *canvas) {
-	c.rect(122, 52, 134, 200, 4, white)
-	c.circle(128, 206, 22, white)
-	c.fill(func(x, y float64) bool { return y > 34 && y < 64 && math.Abs(x-128) < (y-34)*0.7 }, white)
-	c.rect(76, 110, 88, 150, 3, white)
-	c.rect(76, 140, 128, 152, 3, white)
-	c.circle(82, 104, 14, white)
-	c.rect(168, 92, 196, 120, 2, white)
-	c.rect(176, 110, 188, 168, 3, white)
-	c.rect(128, 158, 188, 170, 3, white)
-}
-
-func drawMonitor(c *canvas) {
-	c.rect(30, 46, 226, 176, 10, white)
-	bars := []color.NRGBA{{255, 255, 255, 255}, {255, 230, 0, 255}, {0, 220, 230, 255}, {0, 200, 60, 255}, {220, 0, 200, 255}, {230, 30, 30, 255}, {30, 40, 220, 255}}
-	w := 180.0 / float64(len(bars))
-	for i, b := range bars {
-		c.rect(38+float64(i)*w, 54, 38+float64(i+1)*w, 168, 0, b)
-	}
-	c.rect(116, 176, 140, 206, 0, white)
-	c.rect(80, 204, 176, 216, 5, white)
-}
 
 func drawPage(c *canvas) {
 	c.fill(func(x, y float64) bool {

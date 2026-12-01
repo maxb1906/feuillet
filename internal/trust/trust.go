@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/maxb1906/casse/feuillet/internal/pki"
+	"github.com/maxb1906/feuillet/internal/pki"
 )
 
 //go:embed data/eu-tl.json.gz

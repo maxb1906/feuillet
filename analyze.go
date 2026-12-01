@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/maxb1906/casse/feuillet/internal/meta"
-	"github.com/maxb1906/casse/feuillet/internal/pdf"
-	"github.com/maxb1906/casse/feuillet/internal/sigcheck"
-	"github.com/maxb1906/casse/feuillet/internal/trust"
+	"github.com/maxb1906/feuillet/internal/meta"
+	"github.com/maxb1906/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/sigcheck"
+	"github.com/maxb1906/feuillet/internal/trust"
 	"github.com/maxb1906/socle/v2/app"
 	"github.com/maxb1906/socle/v2/report"
 )
