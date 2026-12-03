@@ -1,0 +1,11 @@
+# Fichiers à ne jamais convertir (CRLF sous Windows) : les PDF signés et les
+# corpus de test sont comparés octet pour octet.
+*.pdf     binary
+*.docx    binary
+*.xlsx    binary
+*.jpg     binary
+*.png     binary
+*.gz      binary
+*.ico     binary
+*.syso    binary
+**/testdata/** -text
