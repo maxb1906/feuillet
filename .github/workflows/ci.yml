@@ -44,5 +44,5 @@ jobs:
         shell: bash
         run: |
           CGO_ENABLED=0 go build -trimpath -tags desktop,production -o feuillet.exe ./cmd/feuillet
-          ./feuillet.exe info internal/testdata/simple.pdf
+          ./feuillet.exe info internal/testdata/simple.pdf || [ $? -le 2 ]   # 1–2 : constats (contrat v2)
           ./feuillet.exe suite info --json
