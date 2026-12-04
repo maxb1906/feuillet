@@ -30,13 +30,20 @@ Feuillet doet dit allemaal **op de pc, zonder verbinding**: er verlaten geen geg
 
 ## Starten
 
-1. Download `feuillet_<versie>_windows_amd64.zip` (gewone pc) of `…_arm64.zip` (ARM-pc) van de releasepagina.
+1. Download `feuillet-<versie>-windows-amd64.zip` (gewone pc) of `…-arm64.zip` (ARM-pc) van de releasepagina.
 2. Pak uit en dubbelklik op `feuillet.exe`. De interface opent in de taal van Windows (Frans, Nederlands of Engels).
 3. Sleep uw bestanden in het venster (of "Bestanden toevoegen…"), kies de bewerking, controleer de samenvatting en bevestig.
 
 Integriteit controleren: `certutil -hashfile feuillet.exe SHA256`, te vergelijken met `SHA256SUMS`.
 
 **OCR (optioneel)**: plaats **Tesseract** (Apache-2.0) in een map `tesseract\` naast `feuillet.exe`, met de talen `fra` / `nld`. Feuillet downloadt nooit iets.
+
+## Nieuw in 2.1
+
+- **Ondertekenen met de eID** (PAdES, pincode gevraagd door Windows, zonder internet): `feuillet.exe sign contract.pdf`.
+- **Formulieren invullen**: `feuillet.exe form fields formulier.pdf`, `feuillet.exe form fill formulier.pdf --valeurs waarden.json`.
+- **Twee PDF's vergelijken** (tekst, pagina's, afbeeldingen, metadata, handtekeningen): `feuillet.exe compare v1.pdf v2.pdf`.
+- **Office → PDF** met de optionele module LibreOffice draagbaar (map `libreoffice\` naast `feuillet.exe`; apart proces, tijdelijk profiel, macro's uit): `feuillet.exe convert verslag.docx`.
 
 ## Opdrachtregel
 

@@ -15,6 +15,7 @@ import (
 	"github.com/maxb1906/feuillet/internal/pdf"
 	"github.com/maxb1906/feuillet/internal/redact"
 	"github.com/maxb1906/feuillet/internal/sigcheck"
+	"github.com/maxb1906/feuillet/internal/sign"
 	"github.com/maxb1906/feuillet/internal/trust"
 	"github.com/maxb1906/socle/v2/app"
 	"github.com/maxb1906/socle/v2/datadir"
@@ -68,10 +69,14 @@ type Job struct {
 	Values map[string]string `json:"values,omitempty"` // fill : nom complet du champ → valeur
 
 	Soffice string `json:"soffice,omitempty"` // convert : chemin de soffice (facultatif)
+
+	Reason   string `json:"reason,omitempty"` // sign
+	Location string `json:"location,omitempty"`
+	Cert     string `json:"cert,omitempty"` // empreinte SHA-256 (ou préfixe) du certificat
 }
 
 // Ops : opérations en écriture disponibles.
-var Ops = []string{"merge", "split", "extract", "rotate", "images", "encrypt", "decrypt", "watermark", "clean", "compress", "redact", "pdfa", "ocr", "fill", "convert"}
+var Ops = []string{"merge", "split", "extract", "rotate", "images", "encrypt", "decrypt", "watermark", "clean", "compress", "redact", "pdfa", "ocr", "fill", "convert", "sign"}
 
 // Result est le bilan d'une tâche (GUI).
 type Result struct {
@@ -84,6 +89,9 @@ type outFile struct {
 	Path string
 	Data []byte
 	Note string // pages, compression…
+	// make produit les données au moment de l'écriture, après la
+	// confirmation (signature : le PIN n'est demandé qu'à ce moment).
+	make func() ([]byte, error)
 }
 
 type input struct {
@@ -325,16 +333,28 @@ func (j *Job) Run(c *app.Context) (*Result, error) {
 		}
 	}
 	p := safety.New("feuillet", c.T("feuillet.plan", c.T("feuillet.op."+j.Op)))
-	for _, o := range outs {
-		o := o
+	for i := range outs {
+		o := &outs[i]
 		p.Add(safety.Action{ID: "feuillet.write", Description: c.T("feuillet.write.new"), Target: o.Path,
 			Simulate: func(context.Context) ([]string, error) {
+				if o.make != nil {
+					return []string{o.Note}, nil
+				}
 				if o.Note == "" {
 					return []string{human(c, len(o.Data))}, nil
 				}
 				return []string{human(c, len(o.Data)) + " · " + o.Note}, nil
 			},
-			Run: func(context.Context) error { return writeNew(o.Path, o.Data) }})
+			Run: func(context.Context) error {
+				if o.make != nil {
+					b, err := o.make()
+					if err != nil {
+						return err
+					}
+					o.Data = b
+				}
+				return writeNew(o.Path, o.Data)
+			}})
 	}
 	res, err := safety.Execute(c, p, c.Confirm, c.Journal)
 	out := &Result{Report: r}
@@ -454,6 +474,8 @@ func (j *Job) compute(c *app.Context, ins []input, wo pdf.WriteOptions, r *repor
 		return j.fill(c, ins[0], r)
 	case "convert":
 		return j.convert(c, ins, r)
+	case "sign":
+		return j.sign(c, ins[0], r)
 	case "pdfa":
 		b, rep, err := ops.ToPDFA2B(src(ins[0]))
 		if err != nil {
@@ -656,4 +678,60 @@ func (j *Job) convert(c *app.Context, ins []input, r *report.Report) ([]outFile,
 	r.Limits = append(r.Limits, c.T("feuillet.limit.convert"))
 	r.Databases = append(r.Databases, report.Database{Name: "LibreOffice", Version: soffice, License: "MPL-2.0"})
 	return outs, nil
+}
+
+// openCredential ouvre le certificat de signature (remplacé dans les tests).
+var openCredential = sign.Open
+
+// sign : signature PAdES par la carte eID. Le certificat est choisi avant la
+// confirmation ; le PIN est demandé par Windows au moment de l'écriture ; la
+// signature produite est revérifiée avant d'écrire le fichier.
+func (j *Job) sign(c *app.Context, in input, r *report.Report) ([]outFile, error) {
+	if in.Doc.Encrypted() {
+		return nil, errors.New(c.T("feuillet.err.encrypted.update"))
+	}
+	cred, cert, closeCred, err := openCredential(j.Cert)
+	if err != nil {
+		return nil, errors.New(signErrText(c, err))
+	}
+	subject := cert.Subject
+	if cert.Serial != "" {
+		subject += " · " + cert.Serial
+	}
+	r.Sections = append(r.Sections, report.Section{ID: "cert", Title: c.T("feuillet.sign.cert"),
+		KV: [][2]string{{c.T("feuillet.sign.signer"), subject}, {c.T("feuillet.sign.issuer"), cert.Issuer}, {"SHA-256", cert.SHA256}}})
+	r.Limits = append(r.Limits, c.T("feuillet.limit.sign"))
+	doc := in.Doc
+	return []outFile{{Note: c.T("feuillet.sign.note", subject), make: func() ([]byte, error) {
+		defer closeCred()
+		b, err := sign.Sign(doc, *cred, sign.Options{Reason: j.Reason, Location: j.Location, Name: cert.Subject})
+		if err != nil {
+			return nil, errors.New(signErrText(c, err))
+		}
+		d, err := pdf.Open(b, "")
+		if err != nil {
+			return nil, err
+		}
+		res := sigcheck.Verify(d, trust.EU())
+		if len(res) == 0 || res[len(res)-1].Integrity != "ok" {
+			return nil, errors.New(c.T("feuillet.sign.selfcheck"))
+		}
+		last := res[len(res)-1]
+		sev := report.SevOK
+		if !last.ChainTrusted {
+			sev = report.SevInfo
+		}
+		r.Add(report.Finding{Code: "feuillet.sign.done", Severity: sev, Title: c.T("feuillet.sign.done", last.Signer), Detail: c.T("feuillet.sig.level." + last.Level)})
+		return b, nil
+	}}}, nil
+}
+
+func signErrText(c *app.Context, err error) string {
+	for k, e := range map[string]error{"nocert": sign.ErrNoCert, "ambiguous": sign.ErrAmbiguous, "pin": sign.ErrPINWrong, "blocked": sign.ErrPINBlocked,
+		"cancelled": sign.ErrCancelled, "nocard": sign.ErrNoCard, "unsupported": sign.ErrUnsupported, "toolarge": sign.ErrTooLarge} {
+		if errors.Is(err, e) {
+			return c.T("feuillet.sign.err." + k)
+		}
+	}
+	return err.Error()
 }

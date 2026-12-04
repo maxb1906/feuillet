@@ -18,6 +18,10 @@ Feuillet fait tout cela **sur le poste, sans connexion** : aucune donnée ne sor
 | **Caviarder pour de vrai** | le texte est **supprimé** du PDF (pas seulement masqué par un rectangle noir) : n° de registre national, IBAN, e-mails, téléphones, termes choisis ; rapport de vérification |
 | **Contrôler avant envoi** | sur un dossier entier : auteurs, commentaires, suivi des modifications, feuilles Excel masquées, **position GPS des photos** ; « Nettoyer » produit des copies propres |
 | **Vérifier une signature eID** | intégrité d'un PDF signé avec une **carte d'identité belge**, chaîne de certificats, niveau « qualifiée » selon la liste de confiance européenne (eIDAS) |
+| **Signer avec l'eID** | signature PAdES d'un PDF avec la **carte d'identité belge** (code PIN demandé par Windows), sans logiciel tiers ni Internet |
+| Remplir un formulaire | lister les champs d'un formulaire PDF, les remplir (interface ou fichier JSON) |
+| Comparer | deux versions d'un PDF : texte page par page, pages, images, métadonnées, signatures |
+| Convertir | documents Word, Excel, PowerPoint, OpenDocument → PDF avec le module facultatif LibreOffice |
 | Archiver | conversion PDF/A-2b ; OCR (texte cherchable) avec le module facultatif Tesseract |
 | Chercher | extraction de texte, recherche dans un lot de PDF |
 
@@ -30,7 +34,7 @@ Feuillet fait tout cela **sur le poste, sans connexion** : aucune donnée ne sor
 
 ## Démarrer
 
-1. Téléchargez `feuillet_<version>_windows_amd64.zip` (PC classique) ou `…_arm64.zip` (PC ARM) depuis la page des releases.
+1. Téléchargez `feuillet-<version>-windows-amd64.zip` (PC classique) ou `…-arm64.zip` (PC ARM) depuis la page des releases.
 2. Décompressez et double-cliquez sur `feuillet.exe`. L'interface s'ouvre dans la langue de Windows (français, néerlandais ou anglais).
 3. Glissez vos fichiers dans la fenêtre (ou « Ajouter des fichiers… »), choisissez l'opération, vérifiez le récapitulatif, confirmez.
 
@@ -42,6 +46,14 @@ Interface : WebView2 de Microsoft Edge (présent sur Windows 10 et 11 à jour). 
 
 Pour rendre un scan cherchable, placez **Tesseract** (licence Apache-2.0, par ex. la version UB Mannheim) dans un dossier `tesseract\` à côté de `feuillet.exe`, avec les langues `fra` / `nld`. Feuillet ne télécharge jamais rien : sans Tesseract, un message l'explique.
 
+### Conversion Office → PDF (facultatif)
+
+Placez **LibreOffice portable** (licence MPL-2.0) dans un dossier `libreoffice\` à côté de `feuillet.exe`. Feuillet le lance dans un processus séparé, avec un profil temporaire (rien dans votre profil Windows), macros et recherche de mises à jour désactivées. Feuillet lui-même reste sans réseau ; LibreOffice est un programme tiers que Feuillet ne peut pas contrôler. Sans le module, un message l'explique.
+
+### Signature avec la carte eID
+
+Insérez la carte dans le lecteur : Windows reconnaît la carte eID belge (sinon installez le logiciel eID officiel). Feuillet utilise le certificat « Signature » via Windows ; la clé ne quitte jamais la carte et c'est **Windows qui demande le code PIN**, après votre confirmation. La signature est invisible (PAdES B-B), sans horodatage (qui exigerait Internet) : l'heure est celle de l'ordinateur.
+
 ## En ligne de commande
 
 ```bat
@@ -49,6 +61,10 @@ feuillet.exe merge a.pdf b.pdf -o c.pdf --yes
 feuillet.exe redact contrat.pdf --preset rrn,iban
 feuillet.exe check "C:\Dossier à envoyer" --recursive
 feuillet.exe verify document-signe.pdf
+feuillet.exe sign contrat.pdf --raison "Approuvé" --lieu Liège
+feuillet.exe form fill formulaire.pdf --valeurs valeurs.json
+feuillet.exe compare v1.pdf v2.pdf --html differences.html
+feuillet.exe convert rapport.docx
 feuillet.exe --help
 ```
 

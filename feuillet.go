@@ -18,6 +18,7 @@ import (
 	"github.com/maxb1906/feuillet/internal/meta"
 	"github.com/maxb1906/feuillet/internal/ops"
 	"github.com/maxb1906/feuillet/internal/pdf"
+	"github.com/maxb1906/feuillet/internal/sign"
 	"github.com/maxb1906/socle/v2/app"
 	"github.com/maxb1906/socle/v2/report"
 	"github.com/maxb1906/socle/v2/safety"
@@ -48,6 +49,7 @@ func Tool() *app.Tool {
 		{Name: "compress", Summary: "feuillet.cmd.compress", Usage: "<fichiers…> [--dpi 150] [--quality 75] [--max-dim 2000]", Run: jobCmd("compress")},
 		{Name: "redact", Summary: "feuillet.cmd.redact", Usage: "<fichier.pdf> [--term T]… [--regex R]… [--preset rrn,iban,email,phone]", Run: jobCmd("redact")},
 		{Name: "convert", Summary: "feuillet.cmd.convert", Usage: "<documents Office…> [-o sortie.pdf|dossier] [--soffice chemin]", Run: jobCmd("convert")},
+		{Name: "sign", Summary: "feuillet.cmd.sign", Usage: "<fichier.pdf> [--raison …] [--lieu …] [--cert empreinte] [-o sortie.pdf] | --list", Run: cmdSign},
 		{Name: "form", Summary: "feuillet.cmd.form", Usage: "fields <fichier.pdf> | fill <fichier.pdf> --valeurs valeurs.json [-o sortie.pdf]", Run: cmdForm},
 		{Name: "pdfa", Summary: "feuillet.cmd.pdfa", Usage: "<fichier.pdf>", Run: jobCmd("pdfa")},
 		{Name: "ocr", Summary: "feuillet.cmd.ocr", Usage: "<fichier.pdf> [--tesseract chemin] [--lang-ocr fra,nld]", Run: jobCmd("ocr")},
@@ -386,6 +388,13 @@ func methods() map[string]app.Method {
 			}
 			r, hits, err := SearchReport(c, x.Paths, x.Password, x.Term)
 			return finish(c, r, map[string]any{"hits": hits}, err)
+		},
+		"sign.list": func(c *app.Context, _ json.RawMessage) (any, error) {
+			r, certs, err := CertsReport(c)
+			if certs == nil {
+				certs = []*sign.Cert{}
+			}
+			return finish(c, r, map[string]any{"certs": certs}, err)
 		},
 		"convert.status": func(c *app.Context, a json.RawMessage) (any, error) {
 			var x struct {

@@ -30,11 +30,18 @@ Feuillet does all of this **on the computer, offline**: no data ever leaves the 
 
 ## Getting started
 
-1. Download `feuillet_<version>_windows_amd64.zip` (regular PC) or `…_arm64.zip` (ARM PC) from the releases page.
+1. Download `feuillet-<version>-windows-amd64.zip` (regular PC) or `…-arm64.zip` (ARM PC) from the releases page.
 2. Unzip and double-click `feuillet.exe`. The interface opens in the Windows language (French, Dutch or English).
 3. Drop your files on the window (or "Add files…"), choose the operation, review the summary, confirm.
 
 Integrity: `certutil -hashfile feuillet.exe SHA256`, compare with `SHA256SUMS`. **OCR (optional)**: put **Tesseract** (Apache-2.0) in a `tesseract\` folder next to `feuillet.exe`. Feuillet never downloads anything.
+
+## New in 2.1
+
+- **Sign with the eID** (PAdES, PIN asked by Windows, no Internet): `feuillet.exe sign contract.pdf`.
+- **Fill forms**: `feuillet.exe form fields form.pdf`, `feuillet.exe form fill form.pdf --valeurs values.json`.
+- **Compare two PDFs** (text, pages, images, metadata, signatures): `feuillet.exe compare v1.pdf v2.pdf`.
+- **Office → PDF** with the optional portable LibreOffice module (`libreoffice\` folder next to `feuillet.exe`; separate process, temporary profile, macros off): `feuillet.exe convert report.docx`.
 
 ## Command line
 

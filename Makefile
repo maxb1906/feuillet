@@ -56,6 +56,7 @@ release: clean fmt-check vet test zeronet licenses windows
 	@set -e; cd $(DIST); for arch in $(ARCHS); do \
 	  cp ../LICENSE windows-$$arch/LICENSE.txt; cp ../README.md ../THIRD_PARTY_LICENSES.md windows-$$arch/; done; \
 	  find . -type f | grep -v SHA256SUMS | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+	$(GO) run ./tools/pack -dist $(DIST) -version $(VERSION)
 	@cat $(DIST)/SHA256SUMS
 
 ci: fmt-check vet test lint zeronet licenses windows

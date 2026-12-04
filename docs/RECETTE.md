@@ -35,3 +35,16 @@ Matériel utile : VM Windows 10 et 11 **sans réseau** (carte désactivée), Pro
 | F14 | Process Monitor filtré sur feuillet.exe pendant F1–F13 | Aucun chargement de ws2_32.dll / dnsapi.dll / winhttp.dll, aucune activité réseau (onglet Réseau vide) ; WebView2 (msedgewebview2.exe) : aucune requête réseau (page injectée, pas de serveur) | ☐ |
 | F15 | Contrôle avant envoi d'un dossier contenant photos de smartphone, docx avec suivi des modifications, xlsx avec feuille masquée | GPS, auteurs, révisions, feuille masquée signalés ; « Nettoyer » produit des copies sans ces éléments (revérifier) | ☐ |
 | F16 | Fichiers sur partage réseau mappé et chemin long (> 260 caractères) | Lecture et écriture des sorties fonctionnent (le partage est un chemin de fichiers, pas un accès réseau de Feuillet) | ☐ |
+
+## 2.1 — signature eID, formulaires, comparaison, conversion
+
+| # | Vérification | Attendu | État |
+|---|---|---|---|
+| F17 | Lecteur + carte eID (ancienne RSA et nouvelle ECC si possible) : `feuillet.exe sign --list` puis `sign contrat.pdf --raison Test` | Certificat « Signature » listé ; récapitulatif, confirmation, **puis** demande du PIN par Windows ; fichier « … - signé.pdf » ; rapport « signature vérifiée » | ☐ |
+| F18 | Ouvrir le PDF signé dans Acrobat Reader et le vérifier sur DSS (https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/validation, depuis un autre poste) | Signature valide, PAdES-BASELINE-B, signataire et n° national corrects, qualifiée (QES) | ☐ |
+| F19 | PIN erroné une fois ; annulation de la boîte PIN ; carte retirée | Messages traduits (PIN incorrect, annulé, carte absente), aucun fichier écrit | ☐ |
+| F20 | Signer un PDF déjà signé (deux signataires) | Les deux signatures valides dans Acrobat | ☐ |
+| F21 | Formulaire réel (SPF Finances, commune) : `form fields`, remplissage dans l'interface, ouverture dans Acrobat et Edge | Valeurs visibles et modifiables ; cases et radios correctes ; formulaire XFA dynamique refusé avec message | ☐ |
+| F22 | `compare` de deux versions d'un contrat Word exporté | Pages modifiées et lignes changées listées, rapport HTML lisible | ☐ |
+| F23 | LibreOffice portable dans `libreoffice\` : `convert` d'un docx, d'un xlsx, d'un pptx, d'un fichier avec macros | PDF produits ; macros non exécutées ; aucun fichier dans `%APPDATA%\LibreOffice` ; profil temporaire supprimé de `feuillet-data\tmp` | ☐ |
+| F24 | Process Monitor pendant F23 | feuillet.exe : aucune activité réseau ; soffice.exe : noter toute connexion (attendu : aucune, mises à jour désactivées) | ☐ |

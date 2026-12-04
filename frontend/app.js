@@ -226,6 +226,16 @@
         }) }, t("feuillet.ui.fill"))));
       out.replaceChildren();
     };
+    const certSel = el("select", { class: "cx-in" });
+    const reason = input({ placeholder: t("feuillet.ui.reason") });
+    const place = input({ placeholder: t("feuillet.ui.location") });
+    C.call("sign.list", {}).then((r) => {
+      certSel.replaceChildren(...r.certs.map((x) => el("option", { value: x.sha256 }, x.subject + " — " + x.not_after.slice(0, 10))));
+      if (!r.certs.length) certSel.append(el("option", { value: "" }, r.report.findings[0] ? r.report.findings[0].title : "—"));
+    }).catch(() => {});
+    sec.append(card(t("feuillet.ui.sign"), t("feuillet.ui.sign.help"), field(t("feuillet.sign.cert"), certSel), reason, place,
+      el("button", { class: "cx-btn pri", onclick: guard(out, () => runJob(out, { op: "sign", inputs: [current(true).path],
+        cert: certSel.value, reason: reason.value, location: place.value })) }, t("feuillet.ui.sign"))));
     sec.append(card(t("feuillet.cmd.form"), t("feuillet.ui.form.help"),
       el("button", { class: "cx-btn", onclick: () => load().catch((e) => out.replaceChildren(C.errorBox(e))) }, t("feuillet.ui.form.load"))), box, out);
   }
