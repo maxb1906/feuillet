@@ -274,7 +274,15 @@
       status.textContent = s.found ? t("feuillet.ui.ocr.found", s.version || s.path, (s.languages || []).join(", ")) : s.message;
     };
     refresh().catch(() => {});
+    const cstatus = el("p", { class: "cx-mut" }, t("app.loading"));
+    C.call("convert.status", {}).then((s) => { cstatus.textContent = s.found ? s.path : s.message; }).catch(() => {});
     sec.append(el("div", { class: "fe-grid" },
+      card(t("feuillet.op.convert"), t("feuillet.ui.convert.help"), cstatus,
+        el("button", { class: "cx-btn pri", onclick: guard(out, () => {
+          const office = files.map((f) => f.path).filter((p) => /\.(docx?|odt|rtf|txt|xlsx?|ods|pptx?|odp)$/i.test(p));
+          if (!office.length) throw new Error(t("feuillet.err.notoffice"));
+          runJob(out, { op: "convert", inputs: office });
+        }) }, t("feuillet.ui.convert"))),
       card(t("feuillet.op.pdfa"), t("feuillet.ui.pdfa.help"), el("p", { class: "cx-mut" }, t("feuillet.limit.pdfa")),
         el("button", { class: "cx-btn pri", onclick: guard(out, () => runJob(out, { op: "pdfa", inputs: [current(true).path] })) }, t("feuillet.ui.pdfa"))),
       card(t("feuillet.op.ocr"), t("feuillet.ui.ocr.help"), status, field(t("feuillet.ui.ocr.path"), tpath),

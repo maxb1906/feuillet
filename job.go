@@ -17,6 +17,7 @@ import (
 	"github.com/maxb1906/feuillet/internal/sigcheck"
 	"github.com/maxb1906/feuillet/internal/trust"
 	"github.com/maxb1906/socle/v2/app"
+	"github.com/maxb1906/socle/v2/datadir"
 	"github.com/maxb1906/socle/v2/report"
 	"github.com/maxb1906/socle/v2/safety"
 )
@@ -65,10 +66,12 @@ type Job struct {
 	Langs     []string `json:"langs,omitempty"`
 
 	Values map[string]string `json:"values,omitempty"` // fill : nom complet du champ → valeur
+
+	Soffice string `json:"soffice,omitempty"` // convert : chemin de soffice (facultatif)
 }
 
 // Ops : opérations en écriture disponibles.
-var Ops = []string{"merge", "split", "extract", "rotate", "images", "encrypt", "decrypt", "watermark", "clean", "compress", "redact", "pdfa", "ocr", "fill"}
+var Ops = []string{"merge", "split", "extract", "rotate", "images", "encrypt", "decrypt", "watermark", "clean", "compress", "redact", "pdfa", "ocr", "fill", "convert"}
 
 // Result est le bilan d'une tâche (GUI).
 type Result struct {
@@ -206,9 +209,15 @@ func (j *Job) destinations(c *app.Context, ins []input, outs []outFile, ext stri
 	for i := range outs {
 		d := dir
 		name := base(ins[0].Path) + " - " + suffix
+		if j.Op == "convert" { // rapport.docx → rapport.pdf
+			name = base(ins[i].Path)
+		}
 		switch {
 		case perInput:
 			name = base(ins[i].Path) + " - " + suffix
+			if j.Op == "convert" {
+				name = base(ins[i].Path)
+			}
 			if j.Output == "" {
 				d = filepath.Dir(ins[i].Path)
 			}
@@ -278,7 +287,7 @@ func (j *Job) Run(c *app.Context) (*Result, error) {
 	if !known {
 		return nil, app.Usagef("%s : %s", c.T("feuillet.err.op"), j.Op)
 	}
-	needPDF := j.Op != "images" && j.Op != "clean" && j.Op != "compress"
+	needPDF := j.Op != "images" && j.Op != "clean" && j.Op != "compress" && j.Op != "convert"
 	ins, err := j.load(c, needPDF)
 	if err != nil {
 		return nil, err
@@ -443,6 +452,8 @@ func (j *Job) compute(c *app.Context, ins []input, wo pdf.WriteOptions, r *repor
 		return []outFile{{Data: b, Note: c.T("feuillet.redact.note", st.Matches)}}, nil
 	case "fill":
 		return j.fill(c, ins[0], r)
+	case "convert":
+		return j.convert(c, ins, r)
 	case "pdfa":
 		b, rep, err := ops.ToPDFA2B(src(ins[0]))
 		if err != nil {
@@ -619,4 +630,30 @@ func (j *Job) fill(c *app.Context, in input, r *report.Report) ([]outFile, error
 	}
 	r.Limits = append(r.Limits, c.T("feuillet.limit.fill"))
 	return []outFile{{Data: b, Note: c.T("feuillet.fill.note", n)}}, nil
+}
+
+// convert : documents Office → PDF par LibreOffice (module facultatif, processus séparé).
+func (j *Job) convert(c *app.Context, ins []input, r *report.Report) ([]outFile, error) {
+	for _, in := range ins {
+		if !ops.IsOffice(in.Path) {
+			return nil, fmt.Errorf("%s : %s", filepath.Base(in.Path), c.T("feuillet.err.notoffice"))
+		}
+	}
+	soffice, err := ops.FindOffice(j.Soffice)
+	if err != nil {
+		return nil, errors.New(c.T("feuillet.convert.missing"))
+	}
+	tmp := filepath.Join(datadir.Resolve("feuillet", app.DataDir), "tmp")
+	var outs []outFile
+	for i, in := range ins {
+		c.Emit("feuillet:progress", map[string]int{"done": i, "total": len(ins)})
+		b, err := ops.ConvertToPDF(c, soffice, in.Path, tmp)
+		if err != nil {
+			return nil, fmt.Errorf("%s : %w", filepath.Base(in.Path), err)
+		}
+		outs = append(outs, outFile{Data: b, Note: filepath.Base(in.Path)})
+	}
+	r.Limits = append(r.Limits, c.T("feuillet.limit.convert"))
+	r.Databases = append(r.Databases, report.Database{Name: "LibreOffice", Version: soffice, License: "MPL-2.0"})
+	return outs, nil
 }

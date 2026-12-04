@@ -47,6 +47,7 @@ func Tool() *app.Tool {
 		{Name: "clean", Summary: "feuillet.cmd.clean", Usage: "<fichiers…> [--keep-comments] [--keep-attachments] [--keep-forms]", Run: jobCmd("clean")},
 		{Name: "compress", Summary: "feuillet.cmd.compress", Usage: "<fichiers…> [--dpi 150] [--quality 75] [--max-dim 2000]", Run: jobCmd("compress")},
 		{Name: "redact", Summary: "feuillet.cmd.redact", Usage: "<fichier.pdf> [--term T]… [--regex R]… [--preset rrn,iban,email,phone]", Run: jobCmd("redact")},
+		{Name: "convert", Summary: "feuillet.cmd.convert", Usage: "<documents Office…> [-o sortie.pdf|dossier] [--soffice chemin]", Run: jobCmd("convert")},
 		{Name: "form", Summary: "feuillet.cmd.form", Usage: "fields <fichier.pdf> | fill <fichier.pdf> --valeurs valeurs.json [-o sortie.pdf]", Run: cmdForm},
 		{Name: "pdfa", Summary: "feuillet.cmd.pdfa", Usage: "<fichier.pdf>", Run: jobCmd("pdfa")},
 		{Name: "ocr", Summary: "feuillet.cmd.ocr", Usage: "<fichier.pdf> [--tesseract chemin] [--lang-ocr fra,nld]", Run: jobCmd("ocr")},
@@ -115,6 +116,7 @@ func jobCmd(op string) func(c *app.Context, args []string) (*report.Report, erro
 		f.Var(&presets, "preset", "rrn,iban,email,phone")
 		f.StringVar(&j.Tesseract, "tesseract", "", "chemin de tesseract.exe")
 		f.Var(&langs, "lang-ocr", "langues OCR (fra,nld,deu,eng)")
+		f.StringVar(&j.Soffice, "soffice", "", "chemin de soffice (LibreOffice)")
 		rest, err := app.ParseFlags(f, args)
 		if err != nil {
 			return nil, err
@@ -384,6 +386,17 @@ func methods() map[string]app.Method {
 			}
 			r, hits, err := SearchReport(c, x.Paths, x.Password, x.Term)
 			return finish(c, r, map[string]any{"hits": hits}, err)
+		},
+		"convert.status": func(c *app.Context, a json.RawMessage) (any, error) {
+			var x struct {
+				Path string `json:"path"`
+			}
+			_ = app.Decode(a, &x)
+			p, err := ops.FindOffice(x.Path)
+			if err != nil {
+				return map[string]any{"found": false, "message": c.T("feuillet.convert.missing")}, nil //nolint:nilerr // absence du module : état, pas une erreur
+			}
+			return map[string]any{"found": true, "path": p}, nil
 		},
 		"ocr.status": func(c *app.Context, a json.RawMessage) (any, error) {
 			var x struct {
