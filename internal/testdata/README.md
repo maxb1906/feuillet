@@ -6,3 +6,4 @@ une PKI de test générée à chaque exécution (`pki-root.pem`, `pki-intermedia
 valeur hors des tests. La police Vera (type0.pdf) est la Bitstream Vera distribuée avec reportlab.
 
 Mots de passe des fichiers chiffrés : utilisateur `utilisateur`, propriétaire `proprietaire`.
+- `formulaire.pdf` : formulaire AcroForm (texte, case, radio, liste, lecture seule, signature, champ imbriqué), généré par `FEUILLET_GEN=1 go test ./internal/form -run WriteSample`.

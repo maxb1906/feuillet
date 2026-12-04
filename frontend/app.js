@@ -199,6 +199,37 @@
         patterns: re.value.trim() ? [re.value.trim()] : [] })) }, t("feuillet.ui.redact"))), out);
   }
 
+  // Formulaires : lire les champs du PDF actif, les remplir, écrire une copie.
+  function renderForms(sec) {
+    const out = el("div");
+    const box = el("div");
+    const load = async () => {
+      const r = await C.busy(out, C.call("form.fields", { path: current(true).path, password }));
+      const inputs = {};
+      const rows = r.fields.filter((f) => !f.read_only && f.type !== "signature" && f.type !== "button").map((f) => {
+        let node;
+        if (f.type === "checkbox") node = el("input", { type: "checkbox", checked: !!f.value && f.value !== "Off" });
+        else if (f.options && f.options.length) node = el("select", { class: "cx-in" }, [""].concat(f.options).map((o) => el("option", { value: o, selected: o === f.value }, o)));
+        else node = input({ value: f.value || "", maxLength: f.max_len || undefined });
+        inputs[f.name] = { f, node };
+        return field(f.name + (f.required ? " *" : ""), node);
+      });
+      if (!rows.length) { showResult(out, r); box.replaceChildren(); return; }
+      box.replaceChildren(card(t("feuillet.op.fill"), null, ...rows,
+        el("button", { class: "cx-btn pri", onclick: guard(out, () => {
+          const values = {};
+          for (const [name, x] of Object.entries(inputs)) {
+            const v = x.f.type === "checkbox" ? String(x.node.checked) : x.node.value;
+            if (v !== (x.f.type === "checkbox" ? String(!!x.f.value && x.f.value !== "Off") : (x.f.value || ""))) values[name] = v;
+          }
+          runJob(out, { op: "fill", inputs: [current(true).path], values });
+        }) }, t("feuillet.ui.fill"))));
+      out.replaceChildren();
+    };
+    sec.append(card(t("feuillet.cmd.form"), t("feuillet.ui.form.help"),
+      el("button", { class: "cx-btn", onclick: () => load().catch((e) => out.replaceChildren(C.errorBox(e))) }, t("feuillet.ui.form.load"))), box, out);
+  }
+
   function renderVerify(sec) {
     const out = el("div");
     sec.append(card(t("feuillet.cmd.verify"), t("feuillet.ui.verify.help"),
@@ -264,6 +295,7 @@
       { id: "check", label: t("feuillet.ui.tab.check"), render: renderCheck },
       { id: "compress", label: t("feuillet.ui.tab.compress"), render: renderCompress },
       { id: "redact", label: t("feuillet.ui.tab.redact"), render: renderRedact },
+      { id: "forms", label: t("feuillet.ui.tab.forms"), render: renderForms },
       { id: "verify", label: t("feuillet.ui.tab.verify"), render: renderVerify },
       { id: "text", label: t("feuillet.ui.tab.text"), render: renderText },
       { id: "archive", label: t("feuillet.ui.tab.archive"), render: renderArchive },

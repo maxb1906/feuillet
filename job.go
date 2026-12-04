@@ -9,10 +9,13 @@ import (
 	"runtime"
 	"strings"
 
+	"github.com/maxb1906/feuillet/internal/form"
 	"github.com/maxb1906/feuillet/internal/meta"
 	"github.com/maxb1906/feuillet/internal/ops"
 	"github.com/maxb1906/feuillet/internal/pdf"
 	"github.com/maxb1906/feuillet/internal/redact"
+	"github.com/maxb1906/feuillet/internal/sigcheck"
+	"github.com/maxb1906/feuillet/internal/trust"
 	"github.com/maxb1906/socle/v2/app"
 	"github.com/maxb1906/socle/v2/report"
 	"github.com/maxb1906/socle/v2/safety"
@@ -60,10 +63,12 @@ type Job struct {
 
 	Tesseract string   `json:"tesseract,omitempty"` // ocr
 	Langs     []string `json:"langs,omitempty"`
+
+	Values map[string]string `json:"values,omitempty"` // fill : nom complet du champ → valeur
 }
 
 // Ops : opérations en écriture disponibles.
-var Ops = []string{"merge", "split", "extract", "rotate", "images", "encrypt", "decrypt", "watermark", "clean", "compress", "redact", "pdfa", "ocr"}
+var Ops = []string{"merge", "split", "extract", "rotate", "images", "encrypt", "decrypt", "watermark", "clean", "compress", "redact", "pdfa", "ocr", "fill"}
 
 // Result est le bilan d'une tâche (GUI).
 type Result struct {
@@ -436,6 +441,8 @@ func (j *Job) compute(c *app.Context, ins []input, wo pdf.WriteOptions, r *repor
 			return nil, errors.New(c.T("feuillet.redact.nomatch"))
 		}
 		return []outFile{{Data: b, Note: c.T("feuillet.redact.note", st.Matches)}}, nil
+	case "fill":
+		return j.fill(c, ins[0], r)
 	case "pdfa":
 		b, rep, err := ops.ToPDFA2B(src(ins[0]))
 		if err != nil {
@@ -581,4 +588,35 @@ func pdfaFindings(c *app.Context, r *report.Report, rep *ops.PDFAReport) {
 		r.Add(report.Finding{Code: "feuillet.pdfa.ok", Severity: report.SevOK, Title: c.T("feuillet.pdfa.ok")})
 	}
 	r.Limits = append(r.Limits, c.T("feuillet.limit.pdfa"))
+}
+
+// fill remplit le formulaire (mise à jour incrémentale : signatures
+// existantes conservées, mais signalées comme suivies d'une modification).
+func (j *Job) fill(c *app.Context, in input, r *report.Report) ([]outFile, error) {
+	if len(j.Values) == 0 {
+		return nil, app.Usagef("%s", c.T("feuillet.err.novalues"))
+	}
+	if in.Doc.Encrypted() {
+		return nil, errors.New(c.T("feuillet.err.encrypted.update"))
+	}
+	b, n, err := form.Fill(in.Doc, j.Values)
+	var fe *form.FillError
+	switch {
+	case errors.As(err, &fe):
+		for _, p := range fe.Problems {
+			r.Add(report.Finding{Code: "feuillet.fill.rejected", Severity: report.SevProblem, Title: c.T("feuillet.fill.rejected"), Detail: p})
+		}
+		return nil, app.Usagef("%s", fe.Error())
+	case errors.Is(err, form.ErrNoForm):
+		return nil, errors.New(c.T("feuillet.form.none"))
+	case errors.Is(err, form.ErrXFAOnly):
+		return nil, errors.New(c.T("feuillet.form.xfa"))
+	case err != nil:
+		return nil, err
+	}
+	if len(sigcheck.Verify(in.Doc, trust.EU())) > 0 {
+		r.Add(report.Finding{Code: "feuillet.fill.signed", Severity: report.SevWarning, Title: c.T("feuillet.fill.signed")})
+	}
+	r.Limits = append(r.Limits, c.T("feuillet.limit.fill"))
+	return []outFile{{Data: b, Note: c.T("feuillet.fill.note", n)}}, nil
 }

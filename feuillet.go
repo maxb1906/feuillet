@@ -13,6 +13,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/maxb1906/feuillet/internal/form"
 	_ "github.com/maxb1906/feuillet/internal/loc" // catalogues
 	"github.com/maxb1906/feuillet/internal/meta"
 	"github.com/maxb1906/feuillet/internal/ops"
@@ -46,6 +47,7 @@ func Tool() *app.Tool {
 		{Name: "clean", Summary: "feuillet.cmd.clean", Usage: "<fichiers…> [--keep-comments] [--keep-attachments] [--keep-forms]", Run: jobCmd("clean")},
 		{Name: "compress", Summary: "feuillet.cmd.compress", Usage: "<fichiers…> [--dpi 150] [--quality 75] [--max-dim 2000]", Run: jobCmd("compress")},
 		{Name: "redact", Summary: "feuillet.cmd.redact", Usage: "<fichier.pdf> [--term T]… [--regex R]… [--preset rrn,iban,email,phone]", Run: jobCmd("redact")},
+		{Name: "form", Summary: "feuillet.cmd.form", Usage: "fields <fichier.pdf> | fill <fichier.pdf> --valeurs valeurs.json [-o sortie.pdf]", Run: cmdForm},
 		{Name: "pdfa", Summary: "feuillet.cmd.pdfa", Usage: "<fichier.pdf>", Run: jobCmd("pdfa")},
 		{Name: "ocr", Summary: "feuillet.cmd.ocr", Usage: "<fichier.pdf> [--tesseract chemin] [--lang-ocr fra,nld]", Run: jobCmd("ocr")},
 	}
@@ -363,6 +365,17 @@ func methods() map[string]app.Method {
 			}
 			r, _, err := CompareReport(c, x.Paths[0], x.Paths[1], x.Password)
 			return finish(c, r, nil, err)
+		},
+		"form.fields": func(c *app.Context, a json.RawMessage) (any, error) {
+			x, err := decode(a)
+			if err != nil {
+				return nil, err
+			}
+			r, fields, err := FieldsReport(c, x.Path, x.Password)
+			if fields == nil {
+				fields = []*form.Field{}
+			}
+			return finish(c, r, map[string]any{"fields": fields}, err)
 		},
 		"search": func(c *app.Context, a json.RawMessage) (any, error) {
 			x, err := decode(a)
