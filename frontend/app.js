@@ -226,6 +226,8 @@
       card(t("feuillet.cmd.text"), t("feuillet.ui.text.help"), el("button", { class: "cx-btn pri", onclick: wrap(doText) }, t("feuillet.ui.text"))),
       card(t("feuillet.cmd.search"), t("feuillet.ui.search.help"), term,
         el("button", { class: "cx-btn pri", onclick: wrap(doSearch) }, t("feuillet.ui.search"))),
+      card(t("feuillet.cmd.compare"), t("feuillet.ui.compare.help"), el("button", { class: "cx-btn", onclick: wrap(async () =>
+        showResult(out, await C.busy(out, C.call("compare", { paths: paths(["pdf"]).slice(0, 2), password })))) }, t("feuillet.ui.compare"))),
       card(t("feuillet.cmd.info"), null, el("button", { class: "cx-btn", onclick: wrap(async () =>
         showResult(out, await C.busy(out, C.call("info", { path: current(true).path, password })))) }, t("feuillet.ui.info")))),
       out);

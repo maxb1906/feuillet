@@ -33,6 +33,7 @@ func Tool() *app.Tool {
 		{Name: "check", Summary: "feuillet.cmd.check", Usage: "<fichiers|dossiers…> [--recursive]", Run: cmdCheck},
 		{Name: "verify", Summary: "feuillet.cmd.verify", Usage: "<fichier.pdf>", Run: cmdVerify},
 		{Name: "text", Summary: "feuillet.cmd.text", Usage: "<fichier.pdf>", Run: cmdText},
+		{Name: "compare", Summary: "feuillet.cmd.compare", Usage: "<a.pdf> <b.pdf> [--html rapport.html] [--json rapport.json]", Run: cmdCompare},
 		{Name: "search", Summary: "feuillet.cmd.search", Usage: "<terme> <fichiers.pdf…>", Run: cmdSearch},
 		{Name: "merge", Summary: "feuillet.cmd.merge", Usage: "<a.pdf> <b.pdf>… [-o sortie.pdf]", Run: jobCmd("merge")},
 		{Name: "split", Summary: "feuillet.cmd.split", Usage: "<fichier.pdf> [--every N | --ranges \"1-3;4-9\"] [-o dossier]", Run: jobCmd("split")},
@@ -351,6 +352,17 @@ func methods() map[string]app.Method {
 			}
 			r, pages, err := TextReport(c, x.Path, x.Password)
 			return finish(c, r, map[string]any{"pages": pages}, err)
+		},
+		"compare": func(c *app.Context, a json.RawMessage) (any, error) {
+			x, err := decode(a)
+			if err != nil {
+				return nil, err
+			}
+			if len(x.Paths) != 2 {
+				return nil, app.Usagef("%s", c.T("feuillet.err.two"))
+			}
+			r, _, err := CompareReport(c, x.Paths[0], x.Paths[1], x.Password)
+			return finish(c, r, nil, err)
 		},
 		"search": func(c *app.Context, a json.RawMessage) (any, error) {
 			x, err := decode(a)
