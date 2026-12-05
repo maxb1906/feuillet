@@ -2,7 +2,7 @@
 
 **Vos PDF et documents de bureau, traités sur votre ordinateur — jamais sur Internet.**
 
-[Nederlands](README.nl.md) · [English](README.en.md) · Licence [GPL-3.0](LICENSE) · Windows 10 et 11 (x64 et ARM)
+[Nederlands](README.nl.md) · [English](README.en.md) · [Deutsch](README.de.md) · Licence [GPL-3.0](LICENSE) · Windows 10 et 11 (x64 et ARM)
 
 Fusionner deux PDF, compresser un scan trop lourd, retirer un numéro de registre national avant d'envoyer un document : ces gestes se font souvent sur un site web gratuit… qui reçoit alors une copie de vos documents. Pour un dossier patient, une pièce d'identité ou un document RH, c'est une **fuite de données** au sens du RGPD.
 
@@ -35,7 +35,7 @@ Feuillet fait tout cela **sur le poste, sans connexion** : aucune donnée ne sor
 ## Démarrer
 
 1. Téléchargez `feuillet-<version>-windows-amd64.zip` (PC classique) ou `…-arm64.zip` (PC ARM) depuis la page des releases.
-2. Décompressez et double-cliquez sur `feuillet.exe`. L'interface s'ouvre dans la langue de Windows (français, néerlandais ou anglais).
+2. Décompressez et double-cliquez sur `feuillet.exe`. L'interface s'ouvre dans la langue de Windows (français, néerlandais, anglais ou allemand).
 3. Glissez vos fichiers dans la fenêtre (ou « Ajouter des fichiers… »), choisissez l'opération, vérifiez le récapitulatif, confirmez.
 
 Vérifier l'intégrité du téléchargement : `certutil -hashfile feuillet.exe SHA256`, à comparer à `SHA256SUMS`.

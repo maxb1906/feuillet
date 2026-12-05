@@ -48,3 +48,4 @@ Matériel utile : VM Windows 10 et 11 **sans réseau** (carte désactivée), Pro
 | F22 | `compare` de deux versions d'un contrat Word exporté | Pages modifiées et lignes changées listées, rapport HTML lisible | ☐ |
 | F23 | LibreOffice portable dans `libreoffice\` : `convert` d'un docx, d'un xlsx, d'un pptx, d'un fichier avec macros | PDF produits ; macros non exécutées ; aucun fichier dans `%APPDATA%\LibreOffice` ; profil temporaire supprimé de `feuillet-data\tmp` | ☐ |
 | F24 | Process Monitor pendant F23 | feuillet.exe : aucune activité réseau ; soffice.exe : noter toute connexion (attendu : aucune, mises à jour désactivées) | ☐ |
+| F25 | Windows en allemand (ou `feuillet.exe --lang de`) : fenêtre, fusion, caviardage, vérification de signature | Interface et rapports en allemand, sans clé brute (`feuillet.…`) ni texte tronqué ; relecture des libellés par un germanophone | ☐ |

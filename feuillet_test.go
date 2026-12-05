@@ -282,3 +282,15 @@ func TestLocales(t *testing.T) {
 		t.Fatal(m)
 	}
 }
+
+// TestGerman : l'allemand est annoncé et utilisé (catalogue complet).
+func TestGerman(t *testing.T) {
+	var out, errb bytes.Buffer
+	c := app.RunCLI(Tool(), []string{"--lang", "de", "--help"}, nil, &out, &errb)
+	if c != report.ExitOK || !strings.Contains(out.String(), "Seiten drehen") {
+		t.Fatalf("%d %s %s", c, out.String(), errb.String())
+	}
+	if l := i18n.Default.Languages(); len(l) != 4 || l[3] != "de" {
+		t.Fatalf("langues annoncées : %v", l)
+	}
+}

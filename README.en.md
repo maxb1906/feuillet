@@ -2,7 +2,7 @@
 
 **Your PDFs and office documents, processed on your own computer — never on the Internet.**
 
-[Français](README.md) · [Nederlands](README.nl.md) · [GPL-3.0](LICENSE) licence · Windows 10 and 11 (x64 and ARM)
+[Français](README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [GPL-3.0](LICENSE) licence · Windows 10 and 11 (x64 and ARM)
 
 Merging two PDFs, shrinking a heavy scan, removing a national register number before sending a document: these are often done on a free website… which then receives a copy of your documents. For a patient file, an ID card or an HR document, that is a **data breach** under the GDPR.
 
@@ -31,7 +31,7 @@ Feuillet does all of this **on the computer, offline**: no data ever leaves the 
 ## Getting started
 
 1. Download `feuillet-<version>-windows-amd64.zip` (regular PC) or `…-arm64.zip` (ARM PC) from the releases page.
-2. Unzip and double-click `feuillet.exe`. The interface opens in the Windows language (French, Dutch or English).
+2. Unzip and double-click `feuillet.exe`. The interface opens in the Windows language (French, Dutch, English or German).
 3. Drop your files on the window (or "Add files…"), choose the operation, review the summary, confirm.
 
 Integrity: `certutil -hashfile feuillet.exe SHA256`, compare with `SHA256SUMS`. **OCR (optional)**: put **Tesseract** (Apache-2.0) in a `tesseract\` folder next to `feuillet.exe`. Feuillet never downloads anything.

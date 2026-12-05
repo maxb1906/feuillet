@@ -2,7 +2,7 @@
 
 **Uw pdf's en kantoordocumenten verwerkt op uw eigen computer — nooit op internet.**
 
-[Français](README.md) · [English](README.en.md) · Licentie [GPL-3.0](LICENSE) · Windows 10 en 11 (x64 en ARM)
+[Français](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · Licentie [GPL-3.0](LICENSE) · Windows 10 en 11 (x64 en ARM)
 
 Twee pdf's samenvoegen, een te zware scan verkleinen, een rijksregisternummer verwijderen voor u een document verstuurt: dat gebeurt vaak op een gratis website… die dan een kopie van uw documenten ontvangt. Voor een patiëntendossier, een identiteitsbewijs of een HR-document is dat een **datalek** in de zin van de AVG (GDPR).
 
@@ -31,7 +31,7 @@ Feuillet doet dit allemaal **op de pc, zonder verbinding**: er verlaten geen geg
 ## Starten
 
 1. Download `feuillet-<versie>-windows-amd64.zip` (gewone pc) of `…-arm64.zip` (ARM-pc) van de releasepagina.
-2. Pak uit en dubbelklik op `feuillet.exe`. De interface opent in de taal van Windows (Frans, Nederlands of Engels).
+2. Pak uit en dubbelklik op `feuillet.exe`. De interface opent in de taal van Windows (Frans, Nederlands, Engels of Duits).
 3. Sleep uw bestanden in het venster (of "Bestanden toevoegen…"), kies de bewerking, controleer de samenvatting en bevestig.
 
 Integriteit controleren: `certutil -hashfile feuillet.exe SHA256`, te vergelijken met `SHA256SUMS`.

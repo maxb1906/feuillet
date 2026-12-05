@@ -7,6 +7,7 @@
 - **Comparaison** : `compare a.pdf b.pdf` (code 0 identiques, 1 différences).
 - **Office → PDF** : `convert` avec LibreOffice portable facultatif (`libreoffice\`).
 - Interface : onglet « Formulaires et signature », cartes Comparer et Convertir.
+- **Allemand** : interface, rapports et README en allemand (`--lang de`, détection de Windows en allemand) ; nécessite le socle v2.1.
 - Archives de release `feuillet-<version>-windows-<arch>.zip` (`make release`), pour winget et Scoop.
 
 ## 2.0.0 — à publier (réorganisation des suites)
